@@ -23,6 +23,7 @@
 import { ref, watch } from 'vue';
 import confetti from 'canvas-confetti';
 import debounce from 'lodash.debounce'
+import { actions } from 'astro:actions';
 
 interface Props {
   postId: string;
@@ -55,10 +56,23 @@ watch( likeCount, debounce(() =>{
 
 
 
-const likePost =()=> {
+const likePost = async () => {
 
   likeCount.value++
   likeClicks.value++;
+
+   
+  const {data, error} = await actions.getGreeting({
+    age: 36,
+    name: 'Edgardo Romero',
+    isActive: true
+  });
+
+  if (error) {
+    return alert('Algo Salio mal');
+  } 
+
+  console.log({data});
 
 
   confetti({
